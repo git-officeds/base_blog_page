@@ -1,0 +1,206 @@
+@charset "UTF-8";
+
+/* ===========================================================
+   1. 共通設定（CSS変数 & リセット・基本レイアウト）
+   =========================================================== */
+:root {
+    --primary-color: #005bac;   /* 北九州の海や空をイメージした信頼の青 */
+    --accent-color: #f39800;    /* 活気を感じさせるオレンジ */
+    --text-color: #333;
+    --bg-color: #f9f9f9;
+    --white: #ffffff;
+    --font-main: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background-color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden; /* 横揺れ防止 */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+}
+
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: auto;
+    padding: 0 20px; /* モバイル表示時の左右余白を確保 */
+}
+
+/* ===========================================================
+   2. ブログ記事ページ専用スタイル
+   =========================================================== */
+.blog_area {
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 0 60px; /* 上下の余白調整 */
+}
+
+/* パンくずリスト */
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: #777;
+}
+
+.breadcrumb li {
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb li:not(:last-child)::after {
+    content: '>';
+    margin: 0 8px;
+    color: #ccc;
+}
+
+.breadcrumb a {
+    color: var(--primary-color);
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb li[aria-current="page"] {
+    color: #777;
+}
+
+/* 記事メタ情報（投稿日・カテゴリー） */
+.post_meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.post_meta time {
+    color: #999;
+}
+
+.post_meta .category {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 2px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* 記事タイトル */
+.blog_title {
+    font-size: 28px;
+    line-height: 1.5;
+    color: var(--text-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+/* フォトギャラリー（後日実装エリア） */
+.gallery {
+    min-height: 200px;
+    margin-bottom: 30px;
+    background: var(--bg-color);
+    border-radius: 4px;
+}
+
+/* 本文 */
+.blog_body {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-color);
+}
+
+/* 見出しの階層最適化(h4からh2へ変更)に対応 */
+.blog_body h2 {
+    font-size: 20px;
+    margin: 30px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.blog_body p {
+    margin-bottom: 1.4em;
+}
+
+/* 前後記事ナビゲーション */
+.post_nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+}
+
+.post_nav_link {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px;
+    background: var(--bg-color);
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.post_nav_link.next {
+    text-align: right;
+}
+
+.post_nav_link .direction {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.post_nav_link .post_nav_title {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.post_nav_link:hover {
+    background: #eef4fa;
+}
+
+/* メディアクエリ（レスポンシブ対応） */
+@media (max-width: 600px) {
+    .blog_title {
+        font-size: 22px;
+    }
+
+    .post_nav {
+        flex-direction: column;
+    }
+
+    .post_nav_link.next {
+        text-align: left;
+    }
+}
